@@ -33,9 +33,20 @@ test('homepage build output contains SSR SEO content and metadata', () => {
   const html = readFileSync(buildMarker, 'utf8');
 
   assert.match(html, /AI Commit Message Generator for JetBrains IDEs/);
-  assert.match(html, /Built into your JetBrains workflow/);
-  assert.match(html, /Watch AICommit in action/);
-  assert.match(html, /What developers ask before installing/);
+  assert.match(html, /<h1[^>]*>AI commit messages for JetBrains IDEs<\/h1>/);
+  for (const heading of [
+    'One diff, three formats',
+    'Bring your own provider',
+    'What leaves your IDE, and where it goes',
+    'Four releases since September',
+    'Questions',
+  ]) {
+    assert.ok(html.includes(`>${heading}</h2>`), `home page should have the heading "${heading}"`);
+  }
+  // Inner pages link to these anchors.
+  for (const id of ['features', 'reviews', 'compatibility-faq']) {
+    assert.ok(html.includes(`id="${id}"`), `home page should keep #${id}`);
+  }
   assert.doesNotMatch(html, /animate-pulse/);
 
   assert.match(html, /<link rel="canonical" href="https:\/\/aicommit\.app\/"/);
@@ -56,19 +67,39 @@ test('homepage build output contains SSR SEO content and metadata', () => {
   assert.match(html, /"priceCurrency":"USD"/);
   assert.match(html, /"@type":"InteractionCounter"/);
 
-  const screenshotPreloads = [...html.matchAll(/<link rel="preload" as="image"[^>]*imageSrcSet="([^"]+)"/g)]
-    .map((match) => match[1])
-    .filter((srcset) => srcset.includes('s_0_action_icon'));
-  // React 19 can emit the same hero preload twice (one via next/head, one via React's
-  // resource Float); identical tags are deduped by the browser, so assert a single UNIQUE
-  // preload resource rather than a raw tag count.
-  const uniqueHeroPreloads = new Set(screenshotPreloads);
+  // The home page uses its own fonts, so the inner pages' 1 MB of Zed Sans must not be preloaded.
+  const fontPreloads = [...html.matchAll(/<link rel="preload"[^>]*as="font"[^>]*>/g)];
+  assert.ok(fontPreloads.length <= 1, `expected at most one preloaded font, got ${fontPreloads.length}`);
+});
 
-  assert.equal(
-    uniqueHeroPreloads.size,
-    1,
-    `expected a single unique preload for the hero screenshot, got ${uniqueHeroPreloads.size} (${screenshotPreloads.length} tags)`
+test('homepage structured data matches the visible copy', () => {
+  ensureProductionBuild();
+
+  const html = readFileSync(buildMarker, 'utf8');
+  const [, json] = html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s);
+  const graph = JSON.parse(json)['@graph'];
+  const text = html
+    .replace(/<script[\s\S]*?<\/script>/g, '')
+    .replace(/<!-- -->/g, '')
+    .replace(/&#x27;/g, "'");
+
+  const faq = graph.find((node) => node['@type'] === 'FAQPage').mainEntity;
+  assert.ok(faq.length > 0);
+  for (const { name, acceptedAnswer } of faq) {
+    assert.ok(text.includes(name), `question should be on the page: ${name}`);
+    assert.ok(text.includes(acceptedAnswer.text), `answer should be on the page: ${name}`);
+  }
+
+  const { aggregateRating, interactionStatistic } = graph.find(
+    (node) => node['@type'] === 'SoftwareApplication'
   );
+  assert.ok(text.includes(interactionStatistic.userInteractionCount.toLocaleString('en-US')));
+  assert.ok(text.includes(`${aggregateRating.ratingValue} out of 5`));
+  assert.ok(text.includes(`${aggregateRating.ratingCount} ratings`));
+
+  const manifest = JSON.parse(readFileSync(aiAgentManifestPath, 'utf8'));
+  assert.equal(manifest.traction.installs, interactionStatistic.userInteractionCount);
+  assert.equal(manifest.traction.rating, aggregateRating.ratingValue);
 });
 
 test('robots.txt and sitemap.xml are published with absolute canonical URLs', () => {
@@ -273,6 +304,9 @@ test('screenshot source assets are webp and kept compact', () => {
   const files = readdirSync(screenshotsDir).sort();
   const totalBytes = files.reduce((sum, file) => sum + statSync(path.join(screenshotsDir, file)).size, 0);
 
-  assert.deepEqual(files, ['s_0_action_icon.webp', 's_1_commit_panel.webp', 's_2_template.webp']);
+  for (const file of ['s_0_action_icon.webp', 's_1_commit_panel.webp', 's_2_template.webp']) {
+    assert.ok(files.includes(file), `missing screenshot ${file}`);
+  }
+  assert.ok(files.every((file) => file.endsWith('.webp')), `expected only webp, got ${files.join(', ')}`);
   assert.ok(totalBytes < 400 * 1024, `expected screenshots under 400KB total, got ${totalBytes}`);
 });

@@ -4,6 +4,102 @@
 
 ## [Unreleased]
 
+## [3.8.2] - 2026-12-06
+
+### Improved
+
+- Generation: Speed up large diffs and trim provider round trips (#280).
+- Network: Remove the HttpURLConnection fallback transport.
+- Settings: Extract shared base for provider settings pages.
+
+## [3.8.0] - 2026-10-18
+
+### Added
+
+- Added built-in model entries for GPT-6, Claude 5.5 and Fable 5.1, Gemini 3.8 Flash and 4 Argon, and DeepSeek Flash.
+
+### Improved
+
+- Redesigned the Tool Window around generated results, with a compact provider bar, Prompt and History drawers, and provider, model, and temperature controls.
+- Updated defaults for new installations while preserving existing model selections.
+- Updated sampling parameters and token budgets for newer OpenAI, Azure, and Claude models.
+- Included text changes in newly added and renamed files, with project-relative paths in generation context.
+
+### Fixed
+
+- Fixed provider stream failures being treated as successful completion or leaving generation waiting.
+- Prevented empty responses and “Nothing to commit” placeholders from overwriting commit messages, and blocked insertion of incomplete results.
+- Fixed custom Azure deployments disappearing from the model selector and requests using a stale deployment selection.
+- Fixed invalid OpenAI Responses URLs producing parser exceptions instead of a localized error.
+- Kept model lists scrollable and temperature and settings controls reachable when many models are available.
+
+## [3.7.5] - 2026-09-12
+
+### Improved
+
+- Updated bundled model metadata and token limits, including GPT-5.6, and removed seven retired OpenAI and Claude models from preset recommendations. Existing model selections and defaults are preserved.
+- Moved model catalog refreshes to the background to keep Settings responsive.
+
+### Fixed
+
+- Improved handling of failed, incomplete and interrupted OpenAI Responses streams, with clearer error messages.
+- Fixed Gemini token-count failures and cancellation handling so invalid counts cannot bypass token budgets or stall message splitting.
+- Prevented stale model-loading and connection-test results from overwriting newer Settings changes; conflicting active-provider edits are now detected.
+- Improved generation cleanup when cancelling or closing a project, and corrected terminal-result statistics so credential checks cannot consume an active generation's result.
+- Kept local UI-driver OpenAI credentials off command-line arguments and removed the environment-variable fallback.
+
+## [3.7.4] - 2026-08-29
+
+### Fixed
+
+- Gemini: First-run default is `gemini-3.5-flash` again. A saved `gemini-3.7-flash` choice is not overwritten. Overloaded/unavailable errors now tell you to retry or switch model.
+- Timeouts and reset streams show a retry/switch-provider message instead of a raw exception name. HTTP 503/429 on the OpenAI stream path use the same overloaded and quota wording.
+
+## [3.7.3] - 2026-08-16
+
+### Added
+
+- OpenAI: GPT-5.6 family (`gpt-5.6`, `gpt-5.6-terra`, `gpt-5.6-luna`). First-run default is now `gpt-5.6`.
+- Gemini: `gemini-3.7-flash`, `gemini-3.6-flash`, and `gemini-3.5-flash-lite`. First-run default is now `gemini-3.7-flash`.
+- Claude: `claude-opus-5` is available in the model list. The default stays `claude-sonnet-5`.
+
+### Improved
+
+- Provider failures now show a short, actionable summary for common cases (missing key, quota, overloaded, unsupported location, model not found).
+- Generating a commit message from a very large diff shows a warning first instead of failing with little signal.
+
+### Fixed
+
+- Many Gemini and other provider HTTP failures are classified correctly instead of collapsing to an unknown generation result.
+- Retired Gemini 1.5 / experimental model IDs and cross-provider IDs such as `gpt-*` are normalized instead of being sent.
+- An invalid Gemini base URL or model ID no longer risks putting the API key into the error text.
+- Stream and HTTP transport failures report a stable reason instead of an opaque `IOException`.
+- Claude Opus 5 and GPT-5.6 no longer send unsupported temperature values that caused generation to fail.
+
+## [3.7.2] - 2026-07-12
+
+### Added
+
+- Claude: Set up Claude directly from the Commit tool window when credentials are missing.
+- DeepSeek: Added a dedicated Thinking Mode experience with live reasoning progress and reliable token statistics. Reasoning content is never inserted into commits, stored in history, or sent in telemetry.
+- Diagnostics: Added a Copy diagnostic info action to make provider errors easier to troubleshoot.
+- Model Catalog: View model context windows and continue browsing bundled model data when the remote catalog is unavailable.
+
+### Improved
+
+- Settings: Redesigned provider configuration with dedicated pages, a clearer overview, consistent status indicators, inline reset actions, and clearer data-handling guidance.
+- Commit Tool Window: Simplified the layout, moved provider selection to the title bar, made temperature easier to edit, and clarified preparing, reasoning, success, and error states.
+- Accessibility: Improved keyboard navigation, focus behavior, contrast, responsive text wrapping, and light/dark theme consistency.
+- Providers and Models: Updated default model lists, improved compatibility across supported providers, and made the model catalog faster and more reliable.
+
+### Fixed
+
+- Commit Selection: Commit message generation now respects the changes selected for the current commit when launched from the AICommit tool window.
+- Streaming: Incomplete responses now report an error instead of appearing successful; cancellation and provider or network failures are handled more reliably.
+- Commit UI: Fixed generation and refresh issues across different commit workflows.
+- Provider Setup: Temperature edits are saved before generation, and missing credentials now open the correct editable provider settings.
+- Model Catalog: Fixed lost selections and clarified the difference between an empty catalog and no search matches.
+
 ## [3.7.0] - 2026-07-11
 
 ### Added
@@ -418,7 +514,13 @@
 - Support for Rate Limiting
 - Support for Commit Message Templates(Order List for now)
 
-[Unreleased]: https://github.com/AICommitApp/community/issues/compare/v3.7.0...HEAD
+[Unreleased]: https://github.com/AICommitApp/community/issues/compare/v3.8.2...HEAD
+[3.8.2]: https://github.com/AICommitApp/community/issues/compare/v3.8.0...v3.8.2
+[3.8.0]: https://github.com/AICommitApp/community/issues/compare/v3.7.5...v3.8.0
+[3.7.5]: https://github.com/AICommitApp/community/issues/compare/v3.7.4...v3.7.5
+[3.7.4]: https://github.com/AICommitApp/community/issues/compare/v3.7.3...v3.7.4
+[3.7.3]: https://github.com/AICommitApp/community/issues/compare/v3.7.2...v3.7.3
+[3.7.2]: https://github.com/AICommitApp/community/issues/compare/v3.7.0...v3.7.2
 [3.7.0]: https://github.com/AICommitApp/community/issues/compare/v3.6.1...v3.7.0
 [3.6.1]: https://github.com/AICommitApp/community/issues/compare/v3.6.0...v3.6.1
 [3.6.0]: https://github.com/AICommitApp/community/issues/compare/v3.5.1...v3.6.0

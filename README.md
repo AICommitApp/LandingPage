@@ -14,7 +14,8 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-Edit the home page from `pages/index.tsx`; the sections live in `components/landing/*`.
+Edit the home page from `components/home/HomePage.tsx`; its copy and sample data are in
+`components/home/data.ts` and `components/home/sections.tsx`. Inner pages use `components/landing/*`.
 Node 20+ (`.node-version` pins v22).
 
 ### Scripts
@@ -55,7 +56,8 @@ Domains: `aicommit.app` (apex) is the custom domain; `www.aicommit.app` 301-redi
 | --- | --- |
 | `pages/index.tsx` | Home page |
 | `pages/404.tsx` | Branded git-terminal 404 (see `components/notfound/README.md`) |
-| `components/landing/` | Page sections (`Hero`, `Features`, `Reviews`, …) |
+| `components/home/` | Home page: the scroll scene, the tool-window demo and the other sections |
+| `components/landing/` | Shell and sections of the inner pages (`SiteChrome`, `Header`, `FinalCTA`, …) |
 | `components/ui/` | Shared UI bits |
 | `lib/seo.ts` | Titles, description, FAQ, and the JSON-LD structured data |
 | `public/` | `robots.txt`, `sitemap.xml`, OG image, fonts, and agent-readable resources (`llms.txt`, `llms-full.txt`, `index.md`, `.well-known/ai-agent.json`) |

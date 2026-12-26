@@ -2,7 +2,7 @@
 
 > AICommit is a JetBrains plugin that generates commit messages from staged changes inside IntelliJ-platform IDEs.
 
-Last updated: 2026-08-15
+Last updated: 2026-12-26
 
 ## Essential links
 
@@ -26,7 +26,7 @@ Supported provider options include OpenAI, Azure OpenAI, Google Gemini, Anthropi
 
 It works across IntelliJ-platform IDEs, including IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, PhpStorm, RubyMine, CLion, Android Studio, DataGrip, and RustRover.
 
-Traction: 22,490+ JetBrains Marketplace installs, rated 4.1/5.
+Traction: 25,914 JetBrains Marketplace installs, rated 4.5/5 from 15 ratings (26 December 2026). Latest release: 3.8.2, 6 December 2026.
 
 Pricing: paid plugin with a 30-day free trial. Personal plans start at $1/month (or $10/year) and commercial plans at $3/month (or $30/year), billed through JetBrains Marketplace.
 

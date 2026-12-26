@@ -12,7 +12,9 @@ const zedSans = localFont({
   ],
   display: 'swap',
   variable: '--font-zed-sans',
-  preload: true,
+  // _app.tsx loads this module on every page, so preloading would also make the
+  // home page fetch 1.1 MB of Zed Sans that it never uses.
+  preload: false,
 });
 
 const zedMono = localFont({

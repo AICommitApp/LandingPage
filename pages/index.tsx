@@ -1,16 +1,8 @@
 import React from 'react';
 import Head from 'next/head';
 import Script from 'next/script';
-import { Background } from '@/components/Background';
-import { Header } from '@/components/landing/Header';
-import { Hero } from '@/components/landing/Hero';
-import { Features } from '@/components/landing/Features';
-import { ProductShowcase } from '@/components/landing/ProductShowcase';
-import { Reviews } from '@/components/landing/Reviews';
-import { VideoSection } from '@/components/landing/VideoSection';
-import { FinalCTA } from '@/components/landing/FinalCTA';
-import { Footer } from '@/components/landing/Footer';
-import { CompatibilityFaq } from '@/components/landing/CompatibilityFaq';
+import { HomePage } from '@/components/home/HomePage';
+import { HOME_QUESTIONS } from '@/components/home/data';
 import {
   HOME_DESCRIPTION,
   HOME_TITLE,
@@ -19,6 +11,23 @@ import {
   SITE_NAME,
   homeStructuredData,
 } from '@/lib/seo';
+
+// The FAQPage entry has to list the questions this page actually shows.
+const structuredData = {
+  ...homeStructuredData,
+  '@graph': homeStructuredData['@graph'].map((node) =>
+    node['@type'] === 'FAQPage'
+      ? {
+          ...node,
+          mainEntity: HOME_QUESTIONS.map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: { '@type': 'Answer', text: answer },
+          })),
+        }
+      : node
+  ),
+};
 
 const LandingPage = () => {
   return (
@@ -60,7 +69,7 @@ const LandingPage = () => {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <meta name="theme-color" content="#21252f" />
+        <meta name="theme-color" content="#17181b" />
         <meta
           name="google-site-verification"
           content="XYctT5gtc4q0PyFyA7mLFRlGQxCplYC5XM_SBLjdV6Y"
@@ -71,33 +80,11 @@ const LandingPage = () => {
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </Head>
 
-      <div className="relative min-h-dvh text-white overflow-hidden">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-100 focus:px-4 focus:py-2 focus:bg-brand focus:text-black focus:font-semibold focus:rounded-lg"
-        >
-          Skip to main content
-        </a>
-
-        <Background />
-
-        <Header />
-
-        <main id="main-content" className="relative z-20">
-          <Hero />
-          <ProductShowcase />
-          <Features />
-          <Reviews />
-          <VideoSection />
-          <CompatibilityFaq />
-          <FinalCTA />
-          <Footer />
-        </main>
-      </div>
+      <HomePage />
     </>
   );
 };
