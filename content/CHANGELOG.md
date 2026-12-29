@@ -4,6 +4,41 @@
 
 ## [Unreleased]
 
+## [3.10.0] - 2026-12-29
+
+### Added
+
+- Network: Use the certificates and the proxy login of the IDE. Proxy login supports Basic authentication.
+
+### Improved
+
+- Generation: Start faster on commits with many files or a large diff.
+- Generation: The commit action is available while the IDE is indexing.
+- Network: Fetch the remote configuration on first use instead of at IDE start.
+
+### Fixed
+
+- Generation: Send only the ticked hunks of a partially included file. Unticked hunks used to be sent as well.
+- Generation: With the Git staging area, describe the staged changes instead of the default changelist.
+- Generation: Read unversioned files that are not UTF-8, and include their unsaved text.
+- Generation: Diffs that contain control tokens such as `<|endoftext|>` no longer cause an error.
+
+## [3.9.0] - 2026-12-26
+
+### Added
+
+- Added built-in model entries for GPT-6.1 Terra, GPT-6.2 Sol and Astra, GPT-6.3 Astra, Claude Sonnet 5.6, Opus 5.6 and Fable 5.2, and Gemini Helium, 4 Carbon, 4 Neon and 4 Hydrogen.
+- Compatible Profiles: Start from OpenRouter, Together AI or LM Studio with the address already filled in.
+
+### Improved
+
+- Redesigned the Tool Window and all Settings pages as one set, with rewritten settings texts in English, Chinese, Japanese and Korean.
+- Settings: Set the default model, pick the models the Tool Window lists, and search or refresh them directly on the provider page instead of in a separate dialog.
+- Settings: Show the address that receives the staged diff on every provider page and in the provider overview.
+- Settings: Say when the selected model does not accept a temperature.
+- Removed models from the built-in lists that their providers have shut down, scheduled for shutdown or closed to new projects. Azure deployments can still use the older OpenAI models.
+- Updated defaults for new installations while preserving existing model selections. Only retired GPT-4 snapshots, such as `gpt-4-0613`, now switch to the current default model instead of GPT-4 Turbo.
+
 ## [3.8.2] - 2026-12-06
 
 ### Improved
@@ -514,7 +549,9 @@
 - Support for Rate Limiting
 - Support for Commit Message Templates(Order List for now)
 
-[Unreleased]: https://github.com/AICommitApp/community/issues/compare/v3.8.2...HEAD
+[Unreleased]: https://github.com/AICommitApp/community/issues/compare/v3.10.0...HEAD
+[3.10.0]: https://github.com/AICommitApp/community/issues/compare/v3.9.0...v3.10.0
+[3.9.0]: https://github.com/AICommitApp/community/issues/compare/v3.8.2...v3.9.0
 [3.8.2]: https://github.com/AICommitApp/community/issues/compare/v3.8.0...v3.8.2
 [3.8.0]: https://github.com/AICommitApp/community/issues/compare/v3.7.5...v3.8.0
 [3.7.5]: https://github.com/AICommitApp/community/issues/compare/v3.7.4...v3.7.5

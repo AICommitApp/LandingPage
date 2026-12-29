@@ -1,3 +1,5 @@
+import { PerfHeadline } from '@/components/performance/PerfHeadline';
+import { PerfSection } from '@/components/performance/PerfSection';
 import { homeFontVariables } from '@/lib/home-fonts';
 import { DiffScene } from './DiffScene';
 import { Formats } from './Formats';
@@ -39,9 +41,11 @@ export const HomePage = () => (
               <span>30-day free trial, then from $1 a month</span>
             </div>
           </div>
+          <PerfHeadline />
         </div>
         <DiffScene />
       </section>
+      <PerfSection />
       <section className={styles.yellow}>
         <div className={`${styles.container} ${styles.demo}`}>
           <IdeDemo />

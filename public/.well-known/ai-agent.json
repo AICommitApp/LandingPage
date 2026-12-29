@@ -10,7 +10,7 @@
     "url": "https://plugins.jetbrains.com/plugin/21289-aicommit/"
   },
   "traction": {
-    "installs": 25914,
+    "installs": 26003,
     "rating": 4.5,
     "ratingCount": 15,
     "source": "JetBrains Marketplace"
@@ -30,14 +30,16 @@
     "faq": "https://github.com/AICommitApp/community/blob/main/FAQ.md",
     "eula": "https://github.com/AICommitApp/community/blob/main/EULA.md"
   },
-  "lastUpdated": "2026-12-26",
+  "lastUpdated": "2026-12-29",
   "pages": [
     "https://aicommit.app/",
     "https://aicommit.app/ai-commit-message-intellij",
     "https://aicommit.app/deepseek",
     "https://aicommit.app/ollama",
     "https://aicommit.app/changelog",
-    "https://aicommit.app/capabilities"
+    "https://aicommit.app/capabilities",
+    "https://aicommit.app/blog",
+    "https://aicommit.app/blog/making-aicommit-faster"
   ],
   "capabilities": {
     "generateCommitMessages": {

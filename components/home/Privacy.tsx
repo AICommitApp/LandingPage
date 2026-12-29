@@ -17,7 +17,7 @@ const FIELDS: readonly { name: string; value: string; code?: boolean; seenBy: re
   { name: 'Commit message', value: 'fix(provider): handle truncated SSE streams', code: true, seenBy: ['ide', 'provider'] },
   { name: 'API key', value: 'The one you added', seenBy: ['ide', 'provider'] },
   { name: 'Endpoint', value: 'api.openai.com', code: true, seenBy: ['ide', 'provider'] },
-  { name: 'IDE and plugin version', value: 'IntelliJ IDEA, AICommit 3.8.2', seenBy: ['ide', 'aicommit'] },
+  { name: 'IDE and plugin version', value: 'IntelliJ IDEA, AICommit 3.10.0', seenBy: ['ide', 'aicommit'] },
   { name: 'Provider name', value: 'OpenAI', seenBy: ['ide', 'provider', 'aicommit'] },
   { name: 'Result or error category', value: 'Generated', seenBy: ['ide', 'aicommit'] },
 ];

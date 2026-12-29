@@ -1,6 +1,6 @@
 export const BRAND_COLOR = '#ded14f';
 export const BRAND_COLOR_RGB = '222, 209, 79';
-export const DOWNLOAD_COUNT = 25914;
+export const DOWNLOAD_COUNT = 26003;
 
 // JetBrains Marketplace rating for plugin 21289, rounded to one decimal. Read it
 // from the listing or the search API
@@ -15,4 +15,4 @@ export const MARKETPLACE_RATING_COUNT = 15;
 // `dateModified`. The "Last updated" lines in the agent files (llms.txt,
 // llms-full.txt, index.md, ai-agent.json) are hand-maintained, not derived
 // from this constant — bump them to match when content changes.
-export const LAST_UPDATED = '2026-12-26';
+export const LAST_UPDATED = '2026-12-29';

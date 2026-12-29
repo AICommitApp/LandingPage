@@ -10,11 +10,21 @@ type SeoHeadProps = {
   title: string;
   description: string;
   path: string;
+  type?: 'website' | 'article';
+  themeColor?: string;
+  /** Replaces the default WebPage entry. */
+  structuredData?: object;
 };
 
-export const SeoHead = ({ title, description, path }: SeoHeadProps) => {
+export const SeoHead = ({
+  title,
+  description,
+  path,
+  type = 'website',
+  themeColor = '#21252f',
+  structuredData = pageStructuredData({ title, description, path }),
+}: SeoHeadProps) => {
   const url = pageUrl(path);
-  const structuredData = pageStructuredData({ title, description, path });
 
   return (
     <Head>
@@ -27,7 +37,7 @@ export const SeoHead = ({ title, description, path }: SeoHeadProps) => {
       <meta name="application-name" content={SITE_NAME} />
       <link rel="canonical" href={url} />
 
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={type} />
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:url" content={url} />
       <meta property="og:title" content={title} />
@@ -42,7 +52,7 @@ export const SeoHead = ({ title, description, path }: SeoHeadProps) => {
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <link rel="icon" href="/favicon.ico" sizes="any" />
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-      <meta name="theme-color" content="#21252f" />
+      <meta name="theme-color" content={themeColor} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

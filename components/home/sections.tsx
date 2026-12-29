@@ -8,6 +8,8 @@ import {
   MARKETPLACE_RATING_COUNT,
 } from '@/lib/constants';
 import { COMMUNITY_URL, MARKETPLACE_REVIEWS_URL, MARKETPLACE_URL } from '@/lib/seo';
+import { BLOG_PATH, HAS_BLOG } from '@/lib/blog';
+import { SHOW_PERFORMANCE } from '@/lib/performance';
 import { INNER_PAGE_LINKS } from '@/lib/site-pages';
 import { HOME_QUESTIONS, HOME_RELEASES, PROVIDERS, formatDate } from './data';
 import { Logo } from './Logo';
@@ -17,14 +19,16 @@ import { useReveal } from './useReveal';
 import styles from './home.module.css';
 
 const NAV = [
+  ...(SHOW_PERFORMANCE ? [{ label: 'Performance', href: '#performance' }] : []),
   { label: 'Formats', href: '#features' },
   { label: 'Providers', href: '#providers' },
   { label: 'Privacy', href: '#privacy' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'Releases', href: '#releases' },
-] as const;
+];
 
-export const HomeHeader = () => (
+/** The links are sections of the home page, so other pages have to go there first. */
+export const HomeHeader = ({ onHome = true }: { onHome?: boolean }) => (
   <header className={styles.header}>
     <div className={styles.headerInner}>
       <Link href="/" className={styles.logo}>
@@ -33,10 +37,11 @@ export const HomeHeader = () => (
       </Link>
       <nav aria-label="Main" className={styles.nav}>
         {NAV.map((item) => (
-          <a key={item.href} href={item.href}>
+          <a key={item.href} href={onHome ? item.href : `/${item.href}`}>
             {item.label}
           </a>
         ))}
+        {HAS_BLOG ? <Link href={BLOG_PATH}>Blog</Link> : null}
       </nav>
     </div>
   </header>
@@ -72,7 +77,7 @@ export const Providers = () => (
           <thead>
             <tr>
               <th scope="col">Provider</th>
-              <th scope="col">Default model in 3.8</th>
+              <th scope="col">Default model in 3.10</th>
               <th scope="col">Where the staged diff goes</th>
             </tr>
           </thead>
@@ -154,7 +159,7 @@ export const RealCommits = () => (
   </section>
 );
 
-// Marketplace, 26 December 2026. Must add up to MARKETPLACE_RATING_COUNT.
+// Marketplace, 29 December 2026. Must add up to MARKETPLACE_RATING_COUNT.
 const STARS = [
   { stars: 5, count: 10 },
   { stars: 4, count: 4 },
@@ -247,7 +252,7 @@ export const Releases = () => (
     <div className={styles.container}>
       <div className={`${styles.ruled} ${styles.aside}`}>
         <div>
-          <Heading>Four releases since September</Heading>
+          <Heading>Six releases since September</Heading>
           <Link href="/changelog" className={styles.textLink}>
             Full changelog
           </Link>

@@ -1,0 +1,215 @@
+/* Blog pages. Uses the colours and fonts of .home. */
+
+.head {
+  padding-block: clamp(48px, 7vw, 96px) clamp(32px, 4vw, 56px);
+}
+
+.title {
+  max-width: 20ch;
+  font-size: clamp(36px, 5.4vw, 72px);
+  font-weight: 700;
+  font-stretch: 116%;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.head .summary {
+  max-width: 640px;
+  margin-top: 24px;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.head .meta {
+  margin-top: 20px;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.draft {
+  padding: 3px 10px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* List of posts ------------------------------------------------------------ */
+
+.posts {
+  padding-bottom: clamp(64px, 8vw, 116px);
+}
+
+.post {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 12px 48px;
+  padding-block: 36px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.post h2 {
+  max-width: 24ch;
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* The whole row opens the post. */
+.post h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.post .postSummary {
+  max-width: 62ch;
+  margin-top: 14px;
+}
+
+/* Post --------------------------------------------------------------------- */
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 40px 48px;
+  padding-bottom: clamp(64px, 8vw, 116px);
+}
+
+.contents {
+  position: sticky;
+  top: 32px;
+  align-self: start;
+  font-size: 16px;
+}
+
+.contents p {
+  font-weight: 600;
+}
+
+.contents ol {
+  margin-top: 8px;
+}
+
+.contents a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 160ms ease;
+}
+
+.section {
+  scroll-margin-top: 24px;
+}
+
+.section + .section {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+.section h2 {
+  font-size: clamp(26px, 2.7vw, 36px);
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.section > :is(p, ul, ol) {
+  max-width: 66ch;
+  margin-top: 18px;
+  text-wrap: pretty;
+}
+
+.section > .list {
+  display: grid;
+  gap: 12px;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.list strong {
+  font-weight: 600;
+}
+
+.section code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #efeee6;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+}
+
+.section > .figure {
+  --focus-ring: var(--yellow);
+  margin-top: 28px;
+  padding: clamp(20px, 2.6vw, 36px);
+  border-radius: 12px;
+  background: var(--ink);
+  color: #f4f3ea;
+}
+
+.figure figcaption {
+  margin-top: 18px;
+  color: #a2a5ad;
+  font-size: 16px;
+}
+
+.facts {
+  width: 100%;
+  margin-top: 28px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.facts :is(th, td) {
+  padding: 14px 24px 14px 0;
+  border-top: 1px solid var(--rule);
+  font-weight: 400;
+  vertical-align: top;
+}
+
+.facts tr:last-child :is(th, td) {
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts th {
+  width: 30%;
+  font-weight: 600;
+}
+
+@media (max-width: 899px) {
+  .post,
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contents {
+    position: static;
+  }
+
+  .contents a {
+    min-height: 44px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .post:hover h2 a,
+  .contents a:hover {
+    text-decoration: underline;
+    text-decoration-color: currentcolor;
+    text-underline-offset: 5px;
+  }
+}

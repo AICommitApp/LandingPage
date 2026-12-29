@@ -1,0 +1,60 @@
+{
+  "environment": {
+    "machine": "Apple M5 Pro, 48 GB, macOS 27.4",
+    "ide": "IntelliJ IDEA Community 2022.3",
+    "git": "2.54.0",
+    "repositories": "2,000 generated text files of 500 lines; 200 of them changed, 20 lines in each",
+    "method": "Median of repeated runs inside the IDE",
+    "date": "28 December 2026"
+  },
+  "measurements": [
+    {
+      "id": "read-files",
+      "label": "Reading 40 changed files",
+      "detail": "The first generation after the IDE starts",
+      "unit": "ms",
+      "before": 581.0,
+      "after": 92.43,
+      "baseline": "3.9.0",
+      "release": "3.10.0"
+    },
+    {
+      "id": "new-file",
+      "label": "A new file with 40,000 lines",
+      "detail": "Working out its diff",
+      "unit": "ms",
+      "before": 5277.93,
+      "after": 2.27,
+      "baseline": "3.8.1",
+      "release": "3.8.2"
+    },
+    {
+      "id": "rewrite",
+      "label": "A 20,000-line file, rewritten",
+      "detail": "Working out its diff",
+      "unit": "ms",
+      "before": 6291.25,
+      "after": 9.96,
+      "baseline": "3.8.1",
+      "release": "3.8.2"
+    },
+    {
+      "id": "token-counts",
+      "label": "An ordinary commit with Claude",
+      "detail": "Requests that only count tokens",
+      "unit": "requests",
+      "before": 3,
+      "after": 0,
+      "baseline": "3.8.1",
+      "release": "3.8.2"
+    }
+  ],
+  "fileCounts": [
+    { "files": 1, "before": 12.95, "after": 13.10 },
+    { "files": 10, "before": 127.85, "after": 14.70 },
+    { "files": 40, "before": 495.98, "after": 18.03 },
+    { "files": 100, "before": 1210.60, "after": 49.55 },
+    { "files": 200, "before": 2371.07, "after": 90.54 }
+  ],
+  "repeatRun": { "files": 40, "before": 3.46, "after": 2.55 }
+}

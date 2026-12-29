@@ -2,7 +2,7 @@
 
 > AICommit is a JetBrains plugin that generates commit messages from staged changes inside IntelliJ-platform IDEs.
 
-Last updated: 2026-12-26
+Last updated: 2026-12-29
 
 ## Essential links
 
@@ -11,6 +11,8 @@ Last updated: 2026-12-26
 - [DeepSeek](https://aicommit.app/deepseek): First-class DeepSeek provider and Thinking Mode.
 - [Ollama](https://aicommit.app/ollama): Local-first generation; staged diffs stay on the machine.
 - [Changelog](https://aicommit.app/changelog): Public release notes. The plugin source repository is private.
+- [Making AICommit faster, and how we measured it](https://aicommit.app/blog/making-aicommit-faster): Before and after times for each step that runs before the model, the method, and what was not tested.
+- [Blog](https://aicommit.app/blog): Notes on building the plugin.
 - [Capabilities](https://aicommit.app/capabilities): Sourced list of what AICommit ships, each item linked to the changelog or plugin description.
 - [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/21289-aicommit/): Official plugin listing and installation source.
 - [Community and support](https://github.com/AICommitApp/community/): FAQ, EULA, issue reporting, and product support.
@@ -26,7 +28,7 @@ Supported provider options include OpenAI, Azure OpenAI, Google Gemini, Anthropi
 
 It works across IntelliJ-platform IDEs, including IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, PhpStorm, RubyMine, CLion, Android Studio, DataGrip, and RustRover.
 
-Traction: 25,914 JetBrains Marketplace installs, rated 4.5/5 from 15 ratings (26 December 2026). Latest release: 3.8.2, 6 December 2026.
+Traction: 26,003 JetBrains Marketplace installs, rated 4.5/5 from 15 ratings (29 December 2026). Latest release: 3.10.0, 29 December 2026.
 
 Pricing: paid plugin with a 30-day free trial. Personal plans start at $1/month (or $10/year) and commercial plans at $3/month (or $30/year), billed through JetBrains Marketplace.
 

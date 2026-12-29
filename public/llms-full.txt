@@ -1,12 +1,12 @@
 # AICommit full agent context
 
-Last updated: 2026-12-26
+Last updated: 2026-12-29
 
 ## What AICommit is
 
 AICommit is a JetBrains IDE plugin for generating commit messages from staged source changes. It is designed for IntelliJ-platform IDEs including IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, PhpStorm, RubyMine, CLion, Android Studio, DataGrip, and RustRover, and it works from the normal JetBrains Commit tool window.
 
-It has 25,914 JetBrains Marketplace installs and is rated 4.5/5 from 15 ratings (26 December 2026). The latest release is 3.8.2, published 6 December 2026.
+It has 26,003 JetBrains Marketplace installs and is rated 4.5/5 from 15 ratings (29 December 2026). The latest release is 3.10.0, published 29 December 2026.
 
 The workflow is:
 
@@ -19,6 +19,12 @@ The workflow is:
 ## Provider support
 
 AICommit supports OpenAI, Azure OpenAI, Google Gemini, Anthropic Claude, DeepSeek, and Ollama. DeepSeek is a first-class provider (since v3.6.1), including Thinking Mode. Ollama is the local-first option for users who do not want staged diffs sent to a cloud provider. OpenAI-compatible custom endpoint profiles can be saved and switched from the tool window.
+
+## Performance
+
+In 3.10.0, reading 40 changed files for the first generation after the IDE starts takes 92.4 ms, down from 581 ms in 3.9.0. Working out the diff of a new file with 40,000 lines takes 2.27 ms since 3.8.2, down from 5.3 s in 3.8.1. An ordinary commit with Claude no longer needs separate requests to count tokens; 3.8.1 sent three.
+
+Median of repeated runs inside IntelliJ IDEA Community 2022.3 on one Mac (Apple M5 Pro, 48 GB, macOS 27.4). The time the provider takes to answer is not included. Method and full results: https://aicommit.app/blog/making-aicommit-faster
 
 ## Pricing
 
@@ -41,6 +47,8 @@ This means there is currently no OpenAPI file, OAuth discovery document, MCP ser
 - DeepSeek: https://aicommit.app/deepseek
 - Ollama: https://aicommit.app/ollama
 - Changelog: https://aicommit.app/changelog
+- Blog: https://aicommit.app/blog
+- Making AICommit faster, and how we measured it: https://aicommit.app/blog/making-aicommit-faster
 - Capabilities: https://aicommit.app/capabilities
 - JetBrains Marketplace: https://plugins.jetbrains.com/plugin/21289-aicommit/
 - Community repository: https://github.com/AICommitApp/community/

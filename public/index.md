@@ -1,6 +1,6 @@
 # AI Commit Message Generator for JetBrains IDEs
 
-Last updated: 2026-12-26
+Last updated: 2026-12-29
 
 AICommit is a JetBrains plugin that reads your staged changes and writes the commit message inside the IDE. You choose the provider and the model, and you review the text before it goes in.
 
@@ -8,11 +8,24 @@ AICommit is a JetBrains plugin that reads your staged changes and writes the com
 
 30-day free trial, then from $1 a month.
 
-- 25,914 installs on JetBrains Marketplace
+- 26,003 installs on JetBrains Marketplace
 - 4.5 out of 5 from 15 ratings
-- Version 3.8.2, released 6 December 2026
+- Version 3.10.0, released 29 December 2026
 
-Figures as of 26 December 2026.
+Figures as of 29 December 2026.
+
+## The wait, before and after
+
+This is the work AICommit does before the model starts writing. The time your provider takes is not included.
+
+| Step | Before | After | Versions |
+| --- | --- | --- | --- |
+| Reading 40 changed files, first generation after the IDE starts | 581 ms | 92.4 ms | 3.9.0 to 3.10.0 |
+| A new file with 40,000 lines, working out its diff | 5.3 s | 2.27 ms | 3.8.1 to 3.8.2 |
+| A 20,000-line file, rewritten, working out its diff | 6.3 s | 9.96 ms | 3.8.1 to 3.8.2 |
+| An ordinary commit with Claude, requests that only count tokens | 3 requests | 0 requests | 3.8.1 to 3.8.2 |
+
+Median of repeated runs inside the IDE. IntelliJ IDEA Community 2022.3, Apple M5 Pro, 48 GB, macOS 27.4. [All results and how we measured them](https://aicommit.app/blog/making-aicommit-faster)
 
 ## IDEs
 
@@ -30,10 +43,10 @@ The built-in prompt templates. Use one as it is, or write a prompt with your tea
 
 AICommit doesn't run or resell a model. Add your API key, or point it at Ollama.
 
-| Provider | Default model in 3.8 | Where the staged diff goes |
+| Provider | Default model in 3.10 | Where the staged diff goes |
 | --- | --- | --- |
-| OpenAI | gpt-6.1-sol | api.openai.com, or the base URL you set |
-| Claude | claude-sonnet-5-5 | api.anthropic.com, or the base URL you set |
+| OpenAI | gpt-6.2-sol | api.openai.com, or the base URL you set |
+| Claude | claude-sonnet-5-6 | api.anthropic.com, or the base URL you set |
 | Gemini | gemini-3.8-flash | generativelanguage.googleapis.com |
 | DeepSeek | deepseek-flash | api.deepseek.com |
 | Azure OpenAI | Your deployment | Your Azure resource |
@@ -69,6 +82,8 @@ Year one to three are yearly plans. US prices before tax. Your provider bills yo
 
 ## Releases since September
 
+- 3.10.0 (29 December 2026): Commits with many files start faster. If you tick only some hunks of a file, only those are sent. Works with the certificates and proxy login of your IDE.
+- 3.9.0 (26 December 2026): Tool window and Settings redesigned as one set. Adds GPT-6.2 and 6.3, Claude Sonnet 5.6, Opus 5.6 and Fable 5.2, and new Gemini 4 models.
 - 3.8.2 (6 December 2026): Large diffs generate faster, with fewer round trips to the provider.
 - 3.8.1 (21 November 2026): Oversized files fall back to summaries. Errors now tell you whether it's the key, the quota or an outage. Interrupted streams no longer leave generation stuck.
 - 3.8.0 (18 October 2026): Tool window redesigned around the message. Adds GPT-6, Claude 5.5 and Fable 5.1, Gemini 3.8 Flash and 4 Argon, and DeepSeek Flash.
@@ -103,6 +118,8 @@ JetBrains IDEs from 2022.3, RustRover from 2024.1, and Android Studio from Giraf
 - [Ollama](https://aicommit.app/ollama)
 - [Capabilities](https://aicommit.app/capabilities)
 - [Changelog](https://aicommit.app/changelog)
+- [Blog](https://aicommit.app/blog)
+- [Making AICommit faster, and how we measured it](https://aicommit.app/blog/making-aicommit-faster)
 
 ## Links
 

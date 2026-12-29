@@ -11,7 +11,7 @@ type Icon = ComponentType<SVGProps<SVGSVGElement> & { size?: number | string }>;
 export type Provider = {
   name: string;
   Icon: Icon | null;
-  /** First-run default in plugin 3.8 (Constants.kt), or what the user supplies. */
+  /** First-run default in plugin 3.10 (Constants.kt), or what the user supplies. */
   model: string;
   modelIsId: boolean;
   endpoint: string;
@@ -21,14 +21,14 @@ export const PROVIDERS: readonly Provider[] = [
   {
     name: 'OpenAI',
     Icon: OpenAI as Icon,
-    model: 'gpt-6.1-sol',
+    model: 'gpt-6.2-sol',
     modelIsId: true,
     endpoint: 'api.openai.com, or the base URL you set',
   },
   {
     name: 'Claude',
     Icon: Claude as Icon,
-    model: 'claude-sonnet-5-5',
+    model: 'claude-sonnet-5-6',
     modelIsId: true,
     endpoint: 'api.anthropic.com, or the base URL you set',
   },
@@ -264,6 +264,18 @@ export const IDES = [
 ] as const;
 
 export const HOME_RELEASES = [
+  {
+    version: '3.10.0',
+    date: '2026-12-29',
+    summary:
+      'Commits with many files start faster. If you tick only some hunks of a file, only those are sent. Works with the certificates and proxy login of your IDE.',
+  },
+  {
+    version: '3.9.0',
+    date: '2026-12-26',
+    summary:
+      'Tool window and Settings redesigned as one set. Adds GPT-6.2 and 6.3, Claude Sonnet 5.6, Opus 5.6 and Fable 5.2, and new Gemini 4 models.',
+  },
   {
     version: '3.8.2',
     date: '2026-12-06',

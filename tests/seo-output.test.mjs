@@ -38,7 +38,7 @@ test('homepage build output contains SSR SEO content and metadata', () => {
     'One diff, three formats',
     'Bring your own provider',
     'What leaves your IDE, and where it goes',
-    'Four releases since September',
+    'Six releases since September',
     'Questions',
   ]) {
     assert.ok(html.includes(`>${heading}</h2>`), `home page should have the heading "${heading}"`);
@@ -262,6 +262,47 @@ test('inner pages ship unique titles, descriptions, and canonical URLs', () => {
       assert.match(html, new RegExp(needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     }
   }
+});
+
+test('only finished posts and measurements reach production', () => {
+  ensureProductionBuild();
+
+  const pagesDir = path.join(root, '.next', 'server', 'pages');
+  const home = readFileSync(buildMarker, 'utf8');
+  const sitemap = readFileSync(sitemapPath, 'utf8');
+  const llms = readFileSync(llmsPath, 'utf8');
+
+  const posts = JSON.parse(readFileSync(path.join(root, 'lib', 'blog-posts.json'), 'utf8'));
+  for (const { slug, title, published } of posts) {
+    const file = path.join(pagesDir, 'blog', `${slug}.html`);
+    const url = `https://aicommit.app/blog/${slug}`;
+    if (published) {
+      const html = readFileSync(file, 'utf8');
+      assert.ok(html.includes(title), `${slug}: the title should be on the page`);
+      assert.ok(html.includes(`<link rel="canonical" href="${url}"`), `${slug}: canonical URL`);
+      assert.match(html, /"@type":"BlogPosting"/);
+    } else {
+      assert.ok(!existsSync(file), `${slug} is a draft and should not be built`);
+    }
+    assert.equal(sitemap.includes(`<loc>${url}</loc>`), Boolean(published), `${slug}: sitemap.xml`);
+    assert.equal(llms.includes(url), Boolean(published), `${slug}: llms.txt`);
+  }
+
+  const hasBlog = posts.some(({ published }) => published);
+  assert.equal(existsSync(path.join(pagesDir, 'blog.html')), hasBlog, 'the blog index needs a published post');
+  assert.equal(home.includes('href="/blog"'), hasBlog, 'the home page should link to the blog once it exists');
+
+  const { environment, measurements, fileCounts, repeatRun } = JSON.parse(
+    readFileSync(path.join(root, 'lib', 'performance-data.json'), 'utf8')
+  );
+  const values = [...Object.values(environment), ...[...measurements, ...fileCounts, repeatRun].flatMap(Object.values)];
+  const article = posts.find(({ slug }) => slug === 'making-aicommit-faster');
+  assert.equal(
+    home.includes('id="performance"'),
+    Boolean(article?.published) && values.every((value) => value !== null),
+    'the comparison should appear once every number is in and the article is published'
+  );
+  assert.doesNotMatch(home, /Not measured yet/);
 });
 
 test('site copy does not name or link a third-party plugin', () => {

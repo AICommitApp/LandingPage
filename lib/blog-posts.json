@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "making-aicommit-faster",
+    "title": "Making AICommit faster, and how we measured it",
+    "description": "What AICommit does before the model starts writing, how long each step takes in the old version and the new one, and what we haven’t tested.",
+    "published": "2026-12-29",
+    "updated": null
+  }
+]

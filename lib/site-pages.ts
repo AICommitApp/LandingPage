@@ -1,3 +1,4 @@
+import { BLOG_PATH, HAS_BLOG } from '@/lib/blog';
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_URL } from '@/lib/seo';
 
 export type SitePage = {
@@ -48,10 +49,11 @@ export const SITE_PAGES: readonly SitePage[] = [
 ];
 
 export const INNER_PAGE_LINKS = [
+  ...(HAS_BLOG ? [{ label: 'Blog', href: BLOG_PATH }] : []),
   { label: 'Compare', href: '/compare' },
   { label: 'Capabilities', href: '/capabilities' },
   { label: 'Changelog', href: '/changelog' },
   { label: 'DeepSeek', href: '/deepseek' },
   { label: 'Ollama', href: '/ollama' },
   { label: 'IntelliJ', href: '/ai-commit-message-intellij' },
-] as const;
+];
